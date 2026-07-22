@@ -1,0 +1,37 @@
+{
+  "job": {
+    "id": "garbage_seg_001",
+    "workspace": "/workspace/processed/garbage_seg_001/899420965652398144"
+  },
+  "input": {
+    "tif": "/workspace/TIF/2303-龙马-gb.tif",
+    "file_base_name": "garbage"
+  },
+  "algorithm": {
+    "name": "garbage_seg",
+    "config": "/workspace/ai/gabage_seg_config.py",
+    "checkpoint": "/workspace/ai/garbage_AI20260610.pth"
+  },
+  "tiling": {
+    "size": 512,
+    "slide": 384,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "batch_size": 1
+  },
+  "postprocess": {
+    "remain_ids": [1],
+    "output_shp": "/workspace/gabage/garbage_seg_001/shp_infer_garbage_seg_001.shp",
+    "min_area_m2": 100,
+    "area_filter_crs": "EPSG:4326",
+    "save_vis": false,
+    "max_vis": 5,
+    "merge_small_polygon": {
+      "enabled": false,
+      "threshold": 50,
+      "threads": 16
+    }
+  }
+}

@@ -1,0 +1,1 @@
+from ht_infer.algorithms.garbage_seg.algorithm import GarbageSegAlgorithm  # noqa: F401
