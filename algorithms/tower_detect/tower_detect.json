@@ -1,0 +1,31 @@
+{
+  "job": {
+    "id": "tower_detect_001",
+    "workspace": "/shared/ht_jobs/tower_detect_001"
+  },
+  "input": {
+    "tif": "/shared/data/source.tif",
+    "file_base_name": "tower"
+  },
+  "algorithm": {
+    "name": "tower_detect",
+    "checkpoint": "/workspace/weights/tower/tower.pt"
+  },
+  "tiling": {
+    "size": 1280,
+    "fov_pyramid_m": [300.0, 500.0, 1000.0],
+    "overlap_m": 150.0,
+    "mask_max_dim": 2048,
+    "valid_ratio": 0.05,
+    "min_window_pixels": 100
+  },
+  "infer": {
+    "cuda_id": "0",
+    "batch_size": 40,
+    "conf_threshold": 0.3
+  },
+  "postprocess": {
+    "iou_threshold": 0.15,
+    "output_shp": "/shared/results/tower/result.shp"
+  }
+}

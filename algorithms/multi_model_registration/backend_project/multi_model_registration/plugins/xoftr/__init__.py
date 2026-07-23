@@ -1,0 +1,1 @@
+"""XoFTR matcher plugin."""

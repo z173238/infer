@@ -1,0 +1,1 @@
+"""Bundled MatchAnything model implementation."""

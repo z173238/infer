@@ -1,0 +1,9 @@
+numpy
+opencv-python
+rasterio
+geopandas
+fiona
+shapely
+torch
+torchvision
+ultralytics
