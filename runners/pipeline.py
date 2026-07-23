@@ -10,7 +10,15 @@ from ht_infer.config.schema import validate_job_config
 from ht_infer.core.context import JobContext
 from ht_infer.core.metrics import MetricsWriter, measure_stage
 from ht_infer.core.registry import create_algorithm
-from ht_infer.io.shared_fs import DONE, FAILED, READY_FOR_INFER, READY_FOR_POSTPROCESS, require_status, write_status
+from ht_infer.io.shared_fs import (
+    DONE,
+    FAILED,
+    READY_FOR_INFER,
+    READY_FOR_POSTPROCESS,
+    clear_status,
+    require_status,
+    write_status,
+)
 
 
 def load_context(config_path: str) -> JobContext:
@@ -28,6 +36,13 @@ def run_stage(config_path: str, stage: str, require_markers: bool = True) -> Non
 
     try:
         if stage == "preprocess":
+            clear_status(
+                context.artifacts.status_dir,
+                READY_FOR_INFER,
+                READY_FOR_POSTPROCESS,
+                DONE,
+                FAILED,
+            )
             with measure_stage(stage, context.job_id, context.algorithm_name) as metrics:
                 algorithm.preprocess(context, metrics)
             metrics_writer.write_stage(metrics)
@@ -37,6 +52,12 @@ def run_stage(config_path: str, stage: str, require_markers: bool = True) -> Non
         if stage == "infer":
             if require_markers:
                 require_status(context.artifacts.status_dir, READY_FOR_INFER)
+            clear_status(
+                context.artifacts.status_dir,
+                READY_FOR_POSTPROCESS,
+                DONE,
+                FAILED,
+            )
             with measure_stage(stage, context.job_id, context.algorithm_name) as metrics:
                 algorithm.infer(context, metrics)
             metrics_writer.write_stage(metrics)
@@ -46,6 +67,7 @@ def run_stage(config_path: str, stage: str, require_markers: bool = True) -> Non
         if stage == "postprocess":
             if require_markers:
                 require_status(context.artifacts.status_dir, READY_FOR_POSTPROCESS)
+            clear_status(context.artifacts.status_dir, DONE, FAILED)
             with measure_stage(stage, context.job_id, context.algorithm_name) as metrics:
                 algorithm.postprocess(context, metrics)
             metrics_writer.write_stage(metrics)

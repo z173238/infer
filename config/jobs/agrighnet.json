@@ -1,0 +1,28 @@
+{
+  "job": {
+    "id": "agrighnet_job",
+    "workspace": "/shared/workspaces/agrighnet_job"
+  },
+  "input": {
+    "tif": "/shared/input/agrighnet_input.tif",
+    "file_base_name": "agrighnet"
+  },
+  "algorithm": {
+    "name": "agrighnet",
+    "checkpoint": "/shared/models/agrighnet/best_model.pth"
+  },
+  "tiling": {
+    "size": 1024,
+    "slide": 768,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "batch_size": 1
+  },
+  "postprocess": {
+    "remain_ids": [1],
+    "output_shp": "/shared/workspaces/agrighnet_job/post/result.shp",
+    "merge_small_polygon": {"enabled": true, "threshold": 100, "threads": 16}
+  }
+}

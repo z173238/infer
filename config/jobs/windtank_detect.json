@@ -1,0 +1,30 @@
+{
+  "job": {
+    "id": "windtank_detect_job",
+    "workspace": "/shared/workspaces/windtank_detect_job"
+  },
+  "input": {
+    "tif": "/shared/input/windtank_input.tif",
+    "file_base_name": "windtank"
+  },
+  "algorithm": {
+    "name": "windtank_detect",
+    "checkpoint": "/shared/models/windtank/best.pt"
+  },
+  "tiling": {
+    "size": 800,
+    "overlap": 100
+  },
+  "infer": {
+    "cuda_id": "0",
+    "batch_size": 8,
+    "imgsz": 800,
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.7,
+    "max_det": 500
+  },
+  "postprocess": {
+    "output_shp": "/shared/workspaces/windtank_detect_job/post/detections.shp",
+    "merge_iou": 0.5
+  }
+}

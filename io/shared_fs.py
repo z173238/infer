@@ -25,3 +25,9 @@ def require_status(status_dir: str | Path, name: str) -> None:
     path = Path(status_dir) / name
     if not path.exists():
         raise RuntimeError(f"Required status marker is missing: {path}")
+
+
+def clear_status(status_dir: str | Path, *names: str) -> None:
+    root = Path(status_dir)
+    for name in names:
+        (root / name).unlink(missing_ok=True)

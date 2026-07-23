@@ -7,21 +7,23 @@ GPU inference, and CPU postprocessing across machines through a shared filesyste
 ## Job Flow
 
 ```text
-CPU: ht-infer preprocess -c configs/ht_infer/jobs/dw19c_example.yaml
-GPU: ht-infer infer      -c configs/ht_infer/jobs/dw19c_example.yaml
-CPU: ht-infer postprocess -c configs/ht_infer/jobs/dw19c_example.yaml
+CPU: python -m ht_infer.cli preprocess  -c /shared/config/my_job.json
+GPU: python -m ht_infer.cli infer       -c /shared/config/my_job.json
+CPU: python -m ht_infer.cli postprocess -c /shared/config/my_job.json
 ```
 
 
 ```bash
-ht-infer run-local -c configs/ht_infer/jobs/dw19c_example.yaml
+python -m ht_infer.cli run-local -c /shared/config/my_job.json
 ```
 
-If `PyYAML` is not installed in a local development shell, use the JSON example:
+Ready-to-edit JSON examples are provided for both integrated algorithms:
 
-```bash
-python -m ht_infer.cli run-local -c configs/ht_infer/jobs/dw19c_example.json
-```
+- `config/jobs/agrighnet.json`
+- `config/jobs/windtank_detect.json`
+
+`agrighnet` performs greenhouse semantic segmentation. `windtank_detect`
+performs YOLO-OBB detection for wind turbines and storage tanks.
 
 ## Shared Workspace
 

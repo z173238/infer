@@ -27,3 +27,10 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local/remote integration-test artifacts
+tests/data/
+tests/runtime/
+tests/*.zip
+tests/*.tar.gz
+ssh_askpass.cmd
