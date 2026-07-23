@@ -1,0 +1,36 @@
+{
+  "job": {
+    "id": "registration_001",
+    "workspace": "/shared/ht_jobs/registration_001"
+  },
+  "input": {
+    "tif": "/shared/data/reference.tif",
+    "file_base_name": "registration",
+    "img_a": "/shared/data/reference.tif",
+    "img_b": "/shared/data/moving.tif",
+    "img_a_type": "AUTO",
+    "img_b_type": "AUTO",
+    "shp": null
+  },
+  "algorithm": {
+    "name": "multi_model_registration",
+    "entrypoint": "main.py",
+    "python_executable": "/usr/bin/python3"
+  },
+  "tiling": {},
+  "infer": {
+    "cuda_id": "auto",
+    "matcher_profile": "matchanything_roma",
+    "model_weight": null,
+    "tile_size": 672,
+    "batch_size": 32,
+    "enable_coarse": false,
+    "only_generate_matches": false
+  },
+  "postprocess": {
+    "save_only_one": false,
+    "publish_result_tif": true,
+    "publish_matches": true,
+    "publish_visualization": true
+  }
+}

@@ -1,0 +1,1 @@
+"""LoFTR-IR matcher plugin."""
