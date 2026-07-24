@@ -1,5 +1,5 @@
 """
-AgriGHNet 类别定义 — 农业塑料大棚语义分割。
+Greenhouse Segmentation 类别定义 — 农业塑料大棚语义分割。
 
 符合 ht_infer 框架规范:
   - id 从 0 开始连续编号

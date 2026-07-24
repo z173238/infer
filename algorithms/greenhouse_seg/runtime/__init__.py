@@ -1,5 +1,5 @@
 """
-AgriGHNet — 农业塑料大棚高分遥感语义分割。
+Greenhouse Segmentation — 农业塑料大棚高分遥感语义分割。
 
 核心模块:
   - model.py:   SAM ViT-B / DINOv2 / Prithvi / SegFormer 编码器-解码器

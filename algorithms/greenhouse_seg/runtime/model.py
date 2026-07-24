@@ -22,7 +22,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch import Tensor
 
-logger = logging.getLogger("AgriGHNet")
+logger = logging.getLogger("Greenhouse Segmentation")
 
 
 # ═══════════════════════════════════════════════════════════════════════

@@ -1,5 +1,5 @@
 """
-AgriGHNet 算法插件 — 农业塑料大棚语义分割。
+Greenhouse Segmentation 算法插件 — 农业塑料大棚语义分割。
 
 符合 ht_infer 框架 Algorithm 接口:
   preprocess  → 大图切片 (TIF → tiles)
@@ -38,11 +38,11 @@ except ImportError:
     def register_algorithm(name, cls): pass
     def load_manifest(*args, **kwargs): return {}
 
-from ht_infer.algorithms.agrighnet.categories import CATEGORY_INFO
+from ht_infer.algorithms.greenhouse_seg.categories import CATEGORY_INFO
 
 # ── 默认路径 (可被 config 或环境变量覆盖) ──────────────────────────────
 _DEFAULT_CHECKPOINT = os.environ.get(
-    "AGRIGHNET_CKPT",
+    "GREENHOUSE_SEGMENTATION_CKPT",
     "",
 )
 _DEFAULT_IMAGE_SIZE = 448  # 模型训练分辨率
@@ -58,13 +58,15 @@ def _get_or_load_model(checkpoint_path: str, cuda_id: int = 0):
         return _MODEL_CACHE[cache_key]
 
     import torch
-    from ht_infer.algorithms.agrighnet.runtime.model import (
+    from ht_infer.algorithms.greenhouse_seg.runtime.model import (
         MLPDecoder,
         SAMSegmentationModel,
         SAMViTEncoder,
     )
 
-    image_size = int(os.environ.get("AGRIGHNET_IMAGE_SIZE", _DEFAULT_IMAGE_SIZE))
+    image_size = int(
+        os.environ.get("GREENHOUSE_SEGMENTATION_IMAGE_SIZE", _DEFAULT_IMAGE_SIZE)
+    )
     grid = image_size // 16
 
     encoder = SAMViTEncoder(image_size=image_size)
@@ -131,7 +133,7 @@ def _predict_tile(model, device, image_size, tile_path: Path, output_path: Path)
     cv2.imwrite(str(output_path), mask)
 
 
-class AgriGHNetAlgorithm(Algorithm if _FRAMEWORK_AVAILABLE else object):
+class GreenhouseSegAlgorithm(Algorithm if _FRAMEWORK_AVAILABLE else object):
     """
     农业塑料大棚 & 地膜语义分割算法。
 
@@ -141,7 +143,7 @@ class AgriGHNetAlgorithm(Algorithm if _FRAMEWORK_AVAILABLE else object):
     架构: SAM ViT-B Encoder + MLP Decoder (94.8M, mIoU=0.9388)
     """
 
-    name = "agrighnet"
+    name = "greenhouse_seg"
 
     def _get_checkpoint_path(self, context) -> str:
         """解析 checkpoint 路径: config > 环境变量 > 默认值."""
@@ -325,7 +327,8 @@ class AgriGHNetAlgorithm(Algorithm if _FRAMEWORK_AVAILABLE else object):
         if not checkpoint_path or not Path(checkpoint_path).exists():
             raise FileNotFoundError(
                 f"Checkpoint not found: {checkpoint_path}. "
-                "Set AGRIGHNET_CKPT env var or specify algorithm.checkpoint in job.json."
+                "Set GREENHOUSE_SEGMENTATION_CKPT env var or specify "
+                "algorithm.checkpoint in job.json."
             )
 
         cuda_id = int(infer_cfg.get("cuda_id", infer_cfg.get("device", "0")))
@@ -539,4 +542,7 @@ class AgriGHNetAlgorithm(Algorithm if _FRAMEWORK_AVAILABLE else object):
 
 # ── 注册算法 (框架加载时自动执行) ──────────────────────────────────────
 if _FRAMEWORK_AVAILABLE:
-    register_algorithm("agrighnet", AgriGHNetAlgorithm)
+    register_algorithm(
+        "greenhouse_seg",
+        GreenhouseSegAlgorithm,
+    )

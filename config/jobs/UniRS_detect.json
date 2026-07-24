@@ -1,0 +1,39 @@
+{
+  "job": {
+    "id": "general-rsod-optical-001",
+    "workspace": "/shared/workspaces/general_rsod_optical_001"
+  },
+  "input": {
+    "tif": "/shared/input/optical_scene.tif",
+    "file_base_name": "rsod_tile"
+  },
+  "algorithm": {
+    "name": "UniRS_detect",
+    "checkpoint": "/shared/models/sm3det/epoch_12.pth",
+    "categories": null,
+    "project_root": null
+  },
+  "tiling": {
+    "size": 800,
+    "slide": 600,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "modality": "optical",
+    "tasks": ["hbb", "obb", "mask"],
+    "profile": "official",
+    "score_threshold": 0.3,
+    "mask_threshold": 0.5,
+    "max_masks": 100
+  },
+  "postprocess": {
+    "output_shp": "/shared/workspaces/general_rsod_optical_001/post/result.shp",
+    "remain_ids": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "nms_iou": 0.3,
+    "save_vis": false,
+    "merge_small_polygon": {
+      "enabled": false
+    }
+  }
+}

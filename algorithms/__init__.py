@@ -4,5 +4,10 @@ from ht_infer.algorithms.multi_model_registration.algorithm import (  # noqa: F4
 )
 from ht_infer.algorithms.bridge_detect.algorithm import BridgeDetectAlgorithm  # noqa: F401
 from ht_infer.algorithms.tower_detect.algorithm import TowerDetectAlgorithm  # noqa: F401
-from ht_infer.algorithms.agrighnet.algorithm import AgriGHNetAlgorithm  # noqa: F401
+from ht_infer.algorithms.greenhouse_seg.algorithm import (  # noqa: F401
+    GreenhouseSegAlgorithm,
+)
 from ht_infer.algorithms.windtank_detect.algorithm import WindTankDetectAlgorithm  # noqa: F401
+from ht_infer.algorithms.UniRS_detect.algorithm import (  # noqa: F401
+    UniRSDetectAlgorithm,
+)

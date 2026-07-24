@@ -9,10 +9,17 @@ from ht_infer.io.shared_fs import FAILED, clear_status, write_status
 
 class IntegratedAlgorithmsTest(unittest.TestCase):
     def test_plugins_are_registered(self):
-        self.assertEqual(create_algorithm("agrighnet").name, "agrighnet")
+        self.assertEqual(
+            create_algorithm("greenhouse_seg").name,
+            "greenhouse_seg",
+        )
         self.assertEqual(
             create_algorithm("windtank_detect").name,
             "windtank_detect",
+        )
+        self.assertEqual(
+            create_algorithm("UniRS_detect").name,
+            "UniRS_detect",
         )
 
     def test_clear_status_removes_stale_failure(self):
