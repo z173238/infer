@@ -61,3 +61,4 @@ Those dependencies are isolated behind adapters and algorithm plugins.
 
 `infer.json` records `tile_count`, `mask_count`, `gpu_infer_seconds`, and `tile_fps`.
 End-to-end wall time is recorded per stage in each metrics file.
+
