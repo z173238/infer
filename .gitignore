@@ -28,6 +28,13 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Workspace and documentation
+sicau_infer.code-workspace
+模型清单.md
+
+# Per-project requirements (主文件为 environment.txt)
+requirements-*.txt
+
 # Local/remote integration-test artifacts
 tests/data/
 tests/runtime/
