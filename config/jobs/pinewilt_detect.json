@@ -1,0 +1,31 @@
+{
+  "job": {
+    "id": "pinewilt_detect_job",
+    "workspace": "/shared/workspaces/pinewilt_detect_job"
+  },
+  "input": {
+    "tif": "/shared/input/pinewilt_aerial.tif",
+    "file_base_name": "pinewilt"
+  },
+  "algorithm": {
+    "name": "pinewilt_detect",
+    "checkpoint": "/shared/models/pinewilt/best.pt"
+  },
+  "tiling": {
+    "size": 640,
+    "overlap": 160,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "max_det": 300,
+    "imgsz": 640,
+    "batch_size": 8
+  },
+  "postprocess": {
+    "output_shp": "/shared/workspaces/pinewilt_detect_job/post/result.shp",
+    "merge_iou": 0.5
+  }
+}

@@ -1,0 +1,21 @@
+# solarpanel_detect — 光伏板缺陷检测 (YOLO)
+# 项目: SolarPanel-Detection → 集成到 ht_infer 框架
+# 安装: pip install -r requirements-solarpanel.txt
+
+# ── PyTorch (先装) ────────────────────────────────────────────────────
+torch>=2.0.0
+torchvision>=0.15.0
+
+# ── 模型推理 ──────────────────────────────────────────────────────────
+ultralytics>=8.4.0
+
+# ── 地理空间处理 ──────────────────────────────────────────────────────
+rasterio>=1.3.0
+fiona>=1.9.0
+shapely>=2.0.0
+
+# ── 通用 ──────────────────────────────────────────────────────────────
+numpy>=1.24.0
+Pillow>=9.0.0
+opencv-python-headless>=4.8.0
+PyYAML>=6.0

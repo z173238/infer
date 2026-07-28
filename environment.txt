@@ -1,0 +1,55 @@
+# ============================================================================
+#  sicau_infer / ht_infer 统一环境依赖
+#
+#  覆盖以下三个项目 + UniRS_detect 插件的全部依赖：
+#    1. ht_infer 框架 (sicau_infer)
+#    2. greenhouse_seg  (原 AgriGHNet — SAM ViT-B 大棚语义分割)
+#    3. windtank_detect  (原 windtank-detection — YOLO-OBB 风机/储罐检测)
+#    4. UniRS_detect     (原 General Model for Remote Sensing — SM3Det 遥感检测)
+#
+#  安装方式:
+#    conda create -n ht_infer python=3.10 -y
+#    conda activate ht_infer
+#    pip install -r environment.txt
+# ============================================================================
+
+# ── PyTorch (按 CUDA 版本选装，以下为 CUDA 12.x 示例) ─────────────────────
+# 若用 CUDA 11.8 请改为: --index-url https://download.pytorch.org/whl/cu118
+torch>=2.0.0
+torchvision>=0.15.0
+
+# ── ht_infer 框架核心 ───────────────────────────────────────────────────
+numpy>=1.24.0
+PyYAML>=6.0
+rasterio>=1.3
+opencv-python-headless>=4.8.0
+
+# ── greenhouse_seg (SAM ViT-B 大棚语义分割) ─────────────────────────────
+transformers>=4.36.0
+timm>=0.9.0
+albumentations>=1.3.0
+tqdm>=4.65.0
+tensorboard>=2.13.0
+matplotlib>=3.7.0
+scikit-learn>=1.3.0
+segmentation-models-pytorch>=0.3.0
+einops>=0.7.0
+
+# ── windtank_detect (YOLO-OBB 检测) ──────────────────────────────────────
+ultralytics>=8.0
+shapely>=2.0
+fiona>=1.9
+geopandas>=1.0
+
+# ── UniRS_detect (SM3Det 遥感通用检测) ──────────────────────────────────
+mmcv-full==1.7.2
+mmdet>=2.25.1,<3.0.0
+pyshp>=2.3
+Pillow>=9.0.0
+
+# ── 可选: SAM 实例分割 (旧版 checkpoint 兼容) ────────────────────────────
+# segment-anything
+
+# ── 内部包 (需从 GitLab 单独安装) ────────────────────────────────────────
+# cztools         — CPU/GIS 工具库 (tif_tools, mask_tools, vector_tools)
+# cztools_infer   — GPU 推理后端 (mm, onnx, yolov5)

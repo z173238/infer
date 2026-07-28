@@ -21,6 +21,18 @@ class IntegratedAlgorithmsTest(unittest.TestCase):
             create_algorithm("UniRS_detect").name,
             "UniRS_detect",
         )
+        self.assertEqual(
+            create_algorithm("drugcrop_detect").name,
+            "drugcrop_detect",
+        )
+        self.assertEqual(
+            create_algorithm("pinewilt_detect").name,
+            "pinewilt_detect",
+        )
+        self.assertEqual(
+            create_algorithm("solarpanel_detect").name,
+            "solarpanel_detect",
+        )
 
     def test_clear_status_removes_stale_failure(self):
         with TemporaryDirectory() as directory:

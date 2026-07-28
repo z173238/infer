@@ -1,0 +1,26 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../新建文件夹 (2)/AgriGHNet"
+		},
+		{
+			"path": "../新建文件夹 (2)/windtank-detection"
+		},
+		{
+			"path": "E:/General Model for Remote Sensing Object Detection"
+		},
+		{
+			"path": "G:/DrugCrop-Detection"
+		},
+		{
+			"path": "G:/PineWilt-Detection"
+		},
+		{
+			"path": "G:/ultralyticsPhotovoltaic-Panel-Defect-Detection"
+		}
+	],
+	"settings": {}
+}

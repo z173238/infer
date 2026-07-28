@@ -11,3 +11,6 @@ from ht_infer.algorithms.windtank_detect.algorithm import WindTankDetectAlgorith
 from ht_infer.algorithms.UniRS_detect.algorithm import (  # noqa: F401
     UniRSDetectAlgorithm,
 )
+from ht_infer.algorithms.drugcrop_detect.algorithm import DrugCropDetectAlgorithm  # noqa: F401
+from ht_infer.algorithms.pinewilt_detect.algorithm import PineWiltDetectAlgorithm  # noqa: F401
+from ht_infer.algorithms.solarpanel_detect.algorithm import SolarPanelDetectAlgorithm  # noqa: F401

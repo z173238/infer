@@ -1,0 +1,31 @@
+{
+  "job": {
+    "id": "solarpanel_detect_job",
+    "workspace": "/shared/workspaces/solarpanel_detect_job"
+  },
+  "input": {
+    "tif": "/shared/input/solarpanel_input.tif",
+    "file_base_name": "solarpanel"
+  },
+  "algorithm": {
+    "name": "solarpanel_detect",
+    "checkpoint": "/shared/models/solarpanel/best.pt"
+  },
+  "tiling": {
+    "size": 640,
+    "overlap": 160,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "max_det": 500,
+    "imgsz": 640,
+    "batch_size": 128
+  },
+  "postprocess": {
+    "output_shp": "/shared/workspaces/solarpanel_detect_job/post/result.shp",
+    "merge_iou": 0.45
+  }
+}
