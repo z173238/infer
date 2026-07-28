@@ -1,17 +1,15 @@
 {
   "job": {
-    "id": "general-rsod-optical-001",
-    "workspace": "/shared/workspaces/general_rsod_optical_001"
+    "id": "UniRS_detect_001",
+    "workspace": "/workspace/processed/UniRS_detect_001/task001"
   },
   "input": {
-    "tif": "/shared/input/optical_scene.tif",
+    "tif": "/workspace/TIF/optical_scene.tif",
     "file_base_name": "rsod_tile"
   },
   "algorithm": {
     "name": "UniRS_detect",
-    "checkpoint": "/shared/models/sm3det/epoch_12.pth",
-    "categories": null,
-    "project_root": null
+    "checkpoint": "/workspace/pth/sm3det_epoch_12.pth"
   },
   "tiling": {
     "size": 800,
@@ -28,7 +26,7 @@
     "max_masks": 100
   },
   "postprocess": {
-    "output_shp": "/shared/workspaces/general_rsod_optical_001/post/result.shp",
+    "output_shp": "/workspace/UniRS_detect/my_result.shp",
     "remain_ids": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     "nms_iou": 0.3,
     "save_vis": false,

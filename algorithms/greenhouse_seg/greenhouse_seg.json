@@ -1,0 +1,34 @@
+{
+  "job": {
+    "id": "greenhouse_seg_001",
+    "workspace": "/workspace/processed/greenhouse_seg_001/task001"
+  },
+  "input": {
+    "tif": "/workspace/TIF/greenhouse_input.tif",
+    "file_base_name": "greenhouse_"
+  },
+  "algorithm": {
+    "name": "greenhouse_seg",
+    "checkpoint": "/workspace/pth/greenhouse_seg_best.pth"
+  },
+  "tiling": {
+    "size": 1024,
+    "slide": 768,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "batch_size": 1
+  },
+  "postprocess": {
+    "remain_ids": [1],
+    "output_shp": "/workspace/greenhouse/my_result.shp",
+    "save_vis": false,
+    "max_vis": 5,
+    "merge_small_polygon": {
+      "enabled": true,
+      "threshold": 100,
+      "threads": 16
+    }
+  }
+}

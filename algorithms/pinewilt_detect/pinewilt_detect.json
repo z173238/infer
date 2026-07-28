@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "pinewilt_detect_001",
+    "workspace": "/workspace/processed/pinewilt_detect_001/task001"
+  },
+  "input": {
+    "tif": "/workspace/TIF/pinewilt_input.tif",
+    "file_base_name": "pinewilt_"
+  },
+  "algorithm": {
+    "name": "pinewilt_detect",
+    "checkpoint": "/workspace/pth/pinewilt_yolo_best.pt"
+  },
+  "tiling": {
+    "size": 640,
+    "overlap": 160,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "max_det": 500,
+    "imgsz": 640,
+    "batch_size": 128
+  },
+  "postprocess": {
+    "remain_ids": [1],
+    "output_shp": "/workspace/pinewilt/my_result.shp",
+    "merge_iou": 0.5
+  }
+}

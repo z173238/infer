@@ -1,15 +1,15 @@
 {
   "job": {
-    "id": "solarpanel_detect_job",
-    "workspace": "/shared/workspaces/solarpanel_detect_job"
+    "id": "solarpanel_detect_001",
+    "workspace": "/workspace/processed/solarpanel_detect_001/task001"
   },
   "input": {
-    "tif": "/shared/input/solarpanel_input.tif",
-    "file_base_name": "solarpanel"
+    "tif": "/workspace/TIF/solarpanel_input.tif",
+    "file_base_name": "solarpanel_"
   },
   "algorithm": {
     "name": "solarpanel_detect",
-    "checkpoint": "/shared/models/solarpanel/best.pt"
+    "checkpoint": "/workspace/pth/solarpanel_yolo_best.pt"
   },
   "tiling": {
     "size": 640,
@@ -25,7 +25,8 @@
     "batch_size": 128
   },
   "postprocess": {
-    "output_shp": "/shared/workspaces/solarpanel_detect_job/post/result.shp",
+    "remain_ids": [1],
+    "output_shp": "/workspace/solarpanel/my_result.shp",
     "merge_iou": 0.45
   }
 }

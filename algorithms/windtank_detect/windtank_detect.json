@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "windtank_detect_001",
+    "workspace": "/workspace/processed/windtank_detect_001/task001"
+  },
+  "input": {
+    "tif": "/workspace/TIF/windtank_input.tif",
+    "file_base_name": "windtank_"
+  },
+  "algorithm": {
+    "name": "windtank_detect",
+    "checkpoint": "/workspace/pth/windtank_yolo_best.pt"
+  },
+  "tiling": {
+    "size": 800,
+    "overlap": 100,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.7,
+    "max_det": 500,
+    "imgsz": 800,
+    "batch_size": 8
+  },
+  "postprocess": {
+    "remain_ids": [1],
+    "output_shp": "/workspace/windtank/my_result.shp",
+    "merge_iou": 0.5
+  }
+}

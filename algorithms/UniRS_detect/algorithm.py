@@ -14,7 +14,7 @@ from ht_infer.adapters.cztools_adapter import (
     merge_small_areas,
     split_image_auto,
 )
-from ht_infer.adapters.sm3det_adapter import (
+from ht_infer.algorithms.UniRS_detect.runtime.sm3det_adapter import (
     merge_tile_results,
     run_tile_inference,
 )
