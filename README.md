@@ -19,10 +19,10 @@ python -m ht_infer.cli run-local -c /shared/config/my_job.json
 
 Ready-to-edit JSON examples are provided for both integrated algorithms:
 
-- `config/jobs/greenhouse_seg.json`
+- `config/jobs/agrighnet.json`
 - `config/jobs/windtank_detect.json`
 
-`greenhouse_seg` performs greenhouse semantic segmentation. `windtank_detect`
+`agrighnet` performs greenhouse semantic segmentation. `windtank_detect`
 performs YOLO-OBB detection for wind turbines and storage tanks.
 
 ## Shared Workspace
