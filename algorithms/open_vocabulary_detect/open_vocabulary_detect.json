@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "open_vocabulary_detect_001",
+    "workspace": "/workspace/processed/open_vocabulary_detect_001/task001"
+  },
+  "input": {
+    "tif": "/workspace/TIF/open_vocab_input.tif",
+    "file_base_name": "ovd_"
+  },
+  "algorithm": {
+    "name": "open_vocabulary_detect",
+    "project_root": "/workspace/open-vocabulary-detector",
+    "checkpoint": "/workspace/pth/lae_dino_swint_lae1m-28ca3a15.pth",
+    "config": "mmdetection_lae/configs/lae_dino/lae_dino_swin-t_finetune_DIOR_optical.py"
+  },
+  "tiling": {
+    "size": 1024,
+    "slide": 800,
+    "filter_zero": true
+  },
+  "infer": {
+    "cuda_id": "0",
+    "texts": "airplane . ship . vehicle . bridge . harbor . storage tank",
+    "score_thr": 0.3,
+    "nms_thr": 0.5
+  },
+  "postprocess": {
+    "output_shp": "/workspace/open_vocabulary_detect/my_result.shp",
+    "nms_iou": 0.5,
+    "save_vis": false
+  }
+}
